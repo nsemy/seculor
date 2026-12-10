@@ -1,0 +1,308 @@
+// Seculor — site script (no inline handlers, so the Content-Security-Policy can forbid inline scripts)
+'use strict';
+
+// ── ANALYTICS (loaded only after consent) ─────────────────────
+const GA_ID = 'G-87LFL3P0KT';
+let gaLoaded = false;
+function loadGA() {
+  if (gaLoaded) return;
+  gaLoaded = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', GA_ID);
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.appendChild(s);
+}
+function clearGACookies() {
+  const host = location.hostname.replace(/^www\./, '');
+  document.cookie.split(';').forEach(c => {
+    const name = c.split('=')[0].trim();
+    if (name.indexOf('_ga') === 0) {
+      ['', '; domain=.' + host, '; domain=' + location.hostname].forEach(d => {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+      });
+    }
+  });
+}
+
+// ── TRANSLATIONS ─────────────────────────────────────────────
+const translations = {
+  fr: {
+    "nav.services":"Services","nav.approach":"Approche","nav.contact":"Contact","nav.cta":"Nous joindre",
+    "hero.badge":"Conseil en cybersécurité",
+    "hero.h1":"Préparez-vous avant qu'un incident ne <em>survienne</em>",
+    "hero.sub":"Seculor accompagne les organisations du Québec dans la structuration de leur posture de cybersécurité — réponse aux incidents, gestion des vulnérabilités et gouvernance.",
+    "hero.cta1":"Prendre rendez-vous","hero.cta2":"Nos services",
+    "stats.n1":"Loi 25","stats.stat1":"Conformité québécoise intégrée","stats.n2":"FR · EN","stats.stat2":"Services bilingues","stats.n3":"48 h","stats.stat3":"Délai de réponse ouvrable",
+    "services.tag":"Services","services.title":"Trois piliers pour une cybersécurité <em>robuste</em>",
+    "s1.name":"Plan de réponse aux incidents",
+    "s1.desc":"Élaboration d'un plan structuré pour détecter, contenir et récupérer efficacement lors d'un incident de sécurité.",
+    "s1.i1":"Développement de playbooks par type d'incident","s1.i2":"Définition des rôles et chaîne de commandement",
+    "s1.i3":"Exercices de simulation (tabletop)","s1.i4":"Post-mortem et amélioration continue",
+    "s2.name":"Gestion des vulnérabilités",
+    "s2.desc":"Programme cyclique d'identification, de priorisation et de remédiation des vulnérabilités de votre environnement.",
+    "s2.i1":"Évaluation de la surface d'attaque","s2.i2":"Priorisation basée sur le risque (CVSS, EPSS)",
+    "s2.i3":"Suivi des remédiations et reporting","s2.i4":"Intégration avec vos outils existants",
+    "s3.name":"Gouvernance de la cybersécurité",
+    "s3.desc":"Cadre de gouvernance alignant la cybersécurité avec vos objectifs d'affaires et obligations réglementaires.",
+    "s3.i1":"Politiques et cadres de sécurité (NIST, ISO 27001)","s3.i2":"Évaluation des risques et cartographie",
+    "s3.i3":"Conformité réglementaire (Loi 25)","s3.i4":"Formation et sensibilisation des équipes",
+    "approach.tag":"Approche","approach.title":"Une méthode <em>rigoureuse</em> et pragmatique",
+    "step1.title":"Diagnostic initial","step1.desc":"Compréhension de votre posture actuelle, de vos actifs critiques et de vos lacunes prioritaires.",
+    "step2.title":"Conception sur mesure","step2.desc":"Élaboration de livrables adaptés à votre taille, secteur et contraintes réglementaires.",
+    "step3.title":"Mise en œuvre et transfert","step3.desc":"Déploiement des solutions avec formation de vos équipes pour une autonomie durable.",
+    "step4.title":"Suivi et amélioration","step4.desc":"Révision périodique et adaptation aux nouvelles menaces émergentes.",
+    "quote.text":"\"La question n'est pas de savoir si vous serez ciblé — mais si vous serez prêt.\"",
+    "quote.cite":"— Philosophie Seculor",
+    "trust.nist":"Cybersecurity Framework","trust.iso":"Gestion de la sécurité","trust.loi":"Conformité Québec","trust.cis":"Bonnes pratiques","trust.note":"Cadres de référence sur lesquels s'appuient nos mandats.",
+    "contact.tag":"Contact","contact.title":"Évaluons votre <em>posture</em> ensemble",
+    "contact.intro":"Contactez-nous directement ou ouvrez le formulaire pour prendre rendez-vous. Nous vous répondrons dans les 48 heures ouvrables.",
+    "contact.btn":"Ouvrir le formulaire de contact",
+    "form.modal.title":"Prendre rendez-vous",
+    "footer.copy":"© {year} Seculor. Tous droits réservés.","footer.privacy":"Politique de confidentialité","footer.cookies":"Gérer les cookies","nav.menu":"Ouvrir le menu","skip":"Aller au contenu","form.fallback":"Le formulaire ne s'affiche pas ? Écrivez-nous à ","close":"Fermer",
+    "privacy.title":"Politique de confidentialité","privacy.close":"Fermer",
+    "cookie.text":"Avec votre accord, nous utilisons Google Analytics pour mesurer l'audience de ce site. Aucune donnée personnelle n'est vendue. Vous pouvez changer d'avis à tout moment. Détails dans notre ",
+    "cookie.link":"Politique de confidentialité","cookie.accept":"Accepter","cookie.decline":"Refuser"
+  },
+  en: {
+    "nav.services":"Services","nav.approach":"Approach","nav.contact":"Contact","nav.cta":"Get in Touch",
+    "hero.badge":"Cybersecurity Consulting",
+    "hero.h1":"Be ready before an incident <em>strikes</em>",
+    "hero.sub":"Seculor helps organizations in Québec build a solid cybersecurity posture — incident response, vulnerability management, and governance.",
+    "hero.cta1":"Book a Meeting","hero.cta2":"Our Services",
+    "stats.n1":"Law 25","stats.stat1":"Québec compliance built in","stats.n2":"FR · EN","stats.stat2":"Bilingual services","stats.n3":"48 h","stats.stat3":"Business-day response time",
+    "services.tag":"Services","services.title":"Three pillars for <em>robust</em> cybersecurity",
+    "s1.name":"Incident Response Plan",
+    "s1.desc":"Development of a structured plan to effectively detect, contain, and recover from a security incident.",
+    "s1.i1":"Playbook development by incident type","s1.i2":"Role definition and chain of command",
+    "s1.i3":"Tabletop simulation exercises","s1.i4":"Post-mortem and continuous improvement",
+    "s2.name":"Vulnerability Management",
+    "s2.desc":"A cyclical program for identifying, prioritizing, and remediating vulnerabilities across your environment.",
+    "s2.i1":"Attack surface assessment","s2.i2":"Risk-based prioritization (CVSS, EPSS)",
+    "s2.i3":"Remediation tracking and reporting","s2.i4":"Integration with your existing tools",
+    "s3.name":"Cybersecurity Governance",
+    "s3.desc":"A governance framework aligning cybersecurity with your business objectives and regulatory obligations.",
+    "s3.i1":"Security policies and frameworks (NIST, ISO 27001)","s3.i2":"Risk assessment and mapping",
+    "s3.i3":"Regulatory compliance (Law 25)","s3.i4":"Team training and awareness",
+    "approach.tag":"Approach","approach.title":"A <em>rigorous</em> and pragmatic method",
+    "step1.title":"Initial Assessment","step1.desc":"Understanding your current posture, critical assets, and priority gaps.",
+    "step2.title":"Tailored Design","step2.desc":"Developing deliverables adapted to your size, industry, and regulatory constraints.",
+    "step3.title":"Implementation & Transfer","step3.desc":"Deploying solutions with team training to ensure lasting independence.",
+    "step4.title":"Monitoring & Improvement","step4.desc":"Periodic review and adaptation to new and emerging threats.",
+    "quote.text":"\"The question is not whether you will be targeted — but whether you will be ready.\"",
+    "quote.cite":"— Seculor Philosophy",
+    "trust.nist":"Cybersecurity Framework","trust.iso":"Security Management","trust.loi":"Québec Compliance","trust.cis":"Best Practices","trust.note":"Reference frameworks our engagements are built on.",
+    "contact.tag":"Contact","contact.title":"Let's assess your <em>posture</em> together",
+    "contact.intro":"Contact us directly or open the form to schedule a meeting. We will respond within 48 business hours.",
+    "contact.btn":"Open Contact Form",
+    "form.modal.title":"Book a Meeting",
+    "footer.copy":"© {year} Seculor. All rights reserved.","footer.privacy":"Privacy Policy","footer.cookies":"Manage cookies","nav.menu":"Open menu","skip":"Skip to content","form.fallback":"Form not loading? Email us at ","close":"Close",
+    "privacy.title":"Privacy Policy","privacy.close":"Close",
+    "cookie.text":"With your consent, we use Google Analytics to measure site traffic. No personal data is sold. You can change your mind at any time. Details in our ",
+    "cookie.link":"Privacy Policy","cookie.accept":"Accept","cookie.decline":"Decline"
+  }
+};
+
+// ── LANGUAGE ─────────────────────────────────────────────────
+const YEAR = String(new Date().getFullYear());
+let currentLang = 'fr';
+
+function applyLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  const t = translations[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (t[k] !== undefined) el.textContent = t[k].replace('{year}', YEAR);
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const k = el.getAttribute('data-i18n-html');
+    if (t[k] !== undefined) el.innerHTML = t[k];
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    const k = el.getAttribute('data-i18n-aria');
+    if (t[k] !== undefined) el.setAttribute('aria-label', t[k]);
+  });
+  document.title = lang === 'fr' ? 'Seculor — Conseil en cybersécurité au Québec' : 'Seculor — Cybersecurity Consulting in Québec';
+  ['fr', 'en'].forEach(l => {
+    const b = document.getElementById('btn-' + l);
+    b.classList.toggle('active', l === lang);
+    b.setAttribute('aria-pressed', String(l === lang));
+  });
+  const formFr = document.getElementById('form-fr');
+  const formEn = document.getElementById('form-en');
+  formFr.classList.toggle('is-hidden', lang !== 'fr');
+  formEn.classList.toggle('is-hidden', lang !== 'en');
+  if (document.getElementById('form-modal').classList.contains('visible')) loadForm();
+  updateCookieBanner(lang);
+  if (document.getElementById('privacy-modal').classList.contains('visible')) renderPrivacy(lang);
+}
+
+function setLang(lang) {
+  if (lang === currentLang || !translations[lang]) return;
+  try { localStorage.setItem('seculor_lang', lang); } catch (e) { /* storage blocked */ }
+  document.body.classList.add('lang-switching');
+  setTimeout(() => { applyLang(lang); document.body.classList.remove('lang-switching'); }, 150);
+}
+
+function initialLang() {
+  const param = new URLSearchParams(location.search).get('lang');
+  if (param === 'en' || param === 'fr') return param;
+  try {
+    const saved = localStorage.getItem('seculor_lang');
+    if (saved === 'en' || saved === 'fr') return saved;
+  } catch (e) { /* storage blocked */ }
+  return 'fr';
+}
+
+// ── NAV ───────────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+function toggleMenu(force) {
+  const links = document.getElementById('nav-links');
+  const btn = document.getElementById('menu-toggle');
+  const open = typeof force === 'boolean' ? force : !links.classList.contains('open');
+  links.classList.toggle('open', open);
+  btn.setAttribute('aria-expanded', String(open));
+}
+
+// ── SCROLL REVEAL ─────────────────────────────────────────────
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+} else {
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => el.classList.add('revealed'));
+}
+
+// ── MODALS ────────────────────────────────────────────────────
+let lastFocus = null;
+function showModal(overlayId, modalId) {
+  lastFocus = document.activeElement;
+  document.getElementById(overlayId).classList.add('visible');
+  const m = document.getElementById(modalId);
+  m.classList.add('visible');
+  m.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  const closeBtn = m.querySelector('[data-action^="close"]');
+  if (closeBtn) closeBtn.focus();
+}
+function hideModal(overlayId, modalId) {
+  const m = document.getElementById(modalId);
+  if (!m.classList.contains('visible')) return;
+  document.getElementById(overlayId).classList.remove('visible');
+  m.classList.remove('visible');
+  m.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+// The Google Forms iframes load only when the form is opened (faster first page load).
+function loadForm() {
+  const f = document.getElementById(currentLang === 'en' ? 'form-en' : 'form-fr');
+  if (!f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src'));
+}
+function openForm() { toggleMenu(false); loadForm(); showModal('form-overlay', 'form-modal'); }
+function closeForm() { hideModal('form-overlay', 'form-modal'); }
+
+const privacyContent = {
+  fr: `<h3>1. Responsable de la protection des renseignements personnels</h3><p>Seculor est responsable des renseignements personnels collectés via <strong>seculor.ca</strong>. Conformément à la <em>Loi 25</em>, la fonction de responsable de la protection des renseignements personnels est exercée par la personne ayant la plus haute autorité au sein de Seculor. Pour la joindre : <a href="mailto:info@seculor.ca">info@seculor.ca</a> | 514-951-7642.</p>
+  <h3>2. Données collectées</h3><ul><li><strong>Navigation (Google Analytics 4, seulement avec votre consentement)</strong> : pages visitées, durée, pays, appareil, source du trafic, associés à un identifiant pseudonyme. Google Analytics 4 ne conserve pas les adresses IP.</li><li><strong>Formulaire de contact</strong> : nom, courriel, téléphone, message (Google Forms).</li></ul>
+  <h3>3. Finalité</h3><ul><li>Analyser l'audience et améliorer le site</li><li>Répondre à vos demandes</li><li>Assurer la sécurité du site</li></ul>
+  <h3>4. Base juridique — Loi 25</h3><p>Nous collectons vos données sur la base de votre consentement explicite, conformément à la <em>Loi 25</em> du Québec. Vous pouvez le retirer à tout moment.</p>
+  <h3>5. Cookies</h3><p>Les cookies Google Analytics ne sont déposés qu'après votre consentement. Vous pouvez le retirer à tout moment avec le lien « Gérer les cookies » en bas de page, ou dans les paramètres de votre navigateur.</p>
+  <h3>6. Partage</h3><p>Nous ne vendons jamais vos données. Elles sont transmises à <strong>Google LLC</strong> uniquement pour Analytics et Google Forms, et peuvent donc être hébergées à l'extérieur du Québec. Voir : <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p>
+  <h3>7. Conservation</h3><p>Google Analytics : 14 mois. Formulaire : durée nécessaire au traitement de votre demande.</p>
+  <h3>8. Vos droits</h3><p>Accès, correction, suppression, retrait du consentement, plainte à la Commission d'accès à l'information du Québec (CAI). Contact : <a href="mailto:info@seculor.ca">info@seculor.ca</a></p>
+  <h3>9. Sécurité</h3><p>Mesures appropriées de protection contre tout accès non autorisé.</p>
+  <h3>10. Modifications</h3><p><em>Dernière mise à jour : décembre 2026</em></p>`,
+  en: `<h3>1. Person in Charge of Personal Information</h3><p>Seculor is responsible for personal information collected through <strong>seculor.ca</strong>. In accordance with <em>Law 25</em>, the person with the highest authority at Seculor acts as the person in charge of the protection of personal information. Contact: <a href="mailto:info@seculor.ca">info@seculor.ca</a> | 514-951-7642.</p>
+  <h3>2. Data Collected</h3><ul><li><strong>Browsing (Google Analytics 4, only with your consent)</strong>: pages, duration, country, device, traffic source, linked to a pseudonymous identifier. Google Analytics 4 does not store IP addresses.</li><li><strong>Contact form</strong>: name, email, phone, message (Google Forms).</li></ul>
+  <h3>3. Purpose</h3><ul><li>Analyze audience and improve the site</li><li>Respond to your inquiries</li><li>Ensure site security</li></ul>
+  <h3>4. Legal Basis — Law 25</h3><p>We collect your data based on explicit consent, in accordance with Québec's <em>Law 25</em>. You may withdraw at any time.</p>
+  <h3>5. Cookies</h3><p>Google Analytics cookies are set only after you consent. You can withdraw consent at any time with the "Manage cookies" link at the bottom of the page, or in your browser settings.</p>
+  <h3>6. Sharing</h3><p>We never sell your data. Shared only with <strong>Google LLC</strong> for Analytics and Google Forms, and may therefore be stored outside Québec. See: <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p>
+  <h3>7. Retention</h3><p>Google Analytics: 14 months. Contact form: as long as needed to process your request.</p>
+  <h3>8. Your Rights</h3><p>Access, correction, deletion, consent withdrawal, complaint to the Commission d'accès à l'information du Québec (CAI). Contact: <a href="mailto:info@seculor.ca">info@seculor.ca</a></p>
+  <h3>9. Security</h3><p>Appropriate measures to protect against unauthorized access.</p>
+  <h3>10. Changes</h3><p><em>Last updated: December 2026</em></p>`
+};
+function renderPrivacy(lang) { document.getElementById('privacy-body').innerHTML = privacyContent[lang]; }
+function openPrivacy() { renderPrivacy(currentLang); showModal('privacy-overlay', 'privacy-modal'); }
+function closePrivacy() { hideModal('privacy-overlay', 'privacy-modal'); }
+
+// ── COOKIE CONSENT ────────────────────────────────────────────
+function getConsent() { try { return localStorage.getItem('seculor_consent'); } catch (e) { return null; } }
+function setConsent(v) { try { localStorage.setItem('seculor_consent', v); } catch (e) { /* storage blocked */ } }
+
+function updateCookieBanner(lang) {
+  const t = translations[lang];
+  const p = document.getElementById('cookie-text');
+  p.textContent = t['cookie.text'];
+  const link = document.createElement('button');
+  link.type = 'button';
+  link.className = 'cookie-link-btn';
+  link.setAttribute('data-action', 'open-privacy');
+  link.textContent = t['cookie.link'];
+  p.appendChild(link);
+  p.appendChild(document.createTextNode('.'));
+  document.getElementById('cookie-accept-btn').textContent = t['cookie.accept'];
+  document.getElementById('cookie-decline-btn').textContent = t['cookie.decline'];
+}
+function showBanner() {
+  const b = document.getElementById('cookie-banner');
+  b.classList.remove('is-hidden');
+  requestAnimationFrame(() => b.classList.add('visible'));
+}
+function hideBanner() {
+  const b = document.getElementById('cookie-banner');
+  b.classList.remove('visible');
+  setTimeout(() => b.classList.add('is-hidden'), 450);
+}
+function acceptCookies() { setConsent('accepted'); hideBanner(); loadGA(); }
+function declineCookies() {
+  const wasAccepted = getConsent() === 'accepted';
+  setConsent('declined');
+  hideBanner();
+  clearGACookies();
+  if (wasAccepted && gaLoaded) location.reload(); // stop the analytics script already running
+}
+
+// ── EVENTS (delegated) ────────────────────────────────────────
+const actions = {
+  'open-form': openForm,
+  'close-form': closeForm,
+  'open-privacy': openPrivacy,
+  'close-privacy': closePrivacy,
+  'accept-cookies': acceptCookies,
+  'decline-cookies': declineCookies,
+  'manage-cookies': showBanner,
+  'toggle-menu': () => toggleMenu(),
+  'set-lang': el => setLang(el.getAttribute('data-lang')),
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-action]');
+  if (el && actions[el.getAttribute('data-action')]) {
+    e.preventDefault();
+    actions[el.getAttribute('data-action')](el);
+    return;
+  }
+  // Close the mobile menu after following an in-page link
+  if (e.target.closest('#nav-links a')) toggleMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closePrivacy(); closeForm(); toggleMenu(false); }
+});
+
+// ── INIT ──────────────────────────────────────────────────────
+document.documentElement.classList.remove('no-js');
+if (getConsent() === 'accepted') loadGA();
+applyLang(initialLang());
+if (!getConsent()) setTimeout(showBanner, 900);
+document.querySelectorAll('.hero .reveal').forEach(el => setTimeout(() => el.classList.add('revealed'), 100));
