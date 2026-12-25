@@ -367,3 +367,13 @@ details[open] > p { animation: answer-in 0.35s ease; }
 .delay-2:not(.settled) { transition-delay: 0.2s; }
 .delay-3:not(.settled) { transition-delay: 0.3s; }
 .settled { transition-delay: 0s; }
+
+/* ── ABOUT ── */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.about .section-title { margin-bottom: 1.5rem; }
+.about p { font-size: 1rem; color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+.about .trust-item { background: var(--white); padding: 1.4rem; }
+.about .trust-item-name { font-family: var(--serif); font-size: 1.45rem; font-weight: 400; line-height: 1.25; }
+@media (max-width: 1023px) { .about { grid-template-columns: 1fr; gap: 2rem; } }
+@media (min-width: 1024px) and (max-width: 1199px) { .nav-links { gap: 1.4rem; } .about { gap: 3rem; } }
+.about .trust-item:last-child { grid-column: 1 / -1; }
