@@ -56,6 +56,7 @@ Seculor helps organizations build a solid cybersecurity posture through three co
 - No inline scripts or event handlers: the Content-Security-Policy forbids them.
 - Google Analytics loads only after consent; visitors can withdraw consent from the footer ("Gérer les cookies").
 - Google Forms iframes load only when the contact form is opened.
+- If another site puts this one in a frame, `js/main.js` hides the page (clickjacking protection that needs JavaScript).
 - On GitHub Pages only the `<meta>` CSP applies. Moving to Cloudflare Pages or Netlify activates the full set of headers in `_headers` (HSTS, frame-ancestors, X-Content-Type-Options, etc.).
 
 ---

@@ -1,6 +1,13 @@
 // Seculor — site script (no inline handlers, so the Content-Security-Policy can forbid inline scripts)
 'use strict';
 
+// ── CLICKJACKING ──────────────────────────────────────────────
+// GitHub Pages cannot send frame-ancestors / X-Frame-Options, so a framed copy hides itself.
+if (window.top !== window.self) {
+  document.documentElement.style.display = 'none';
+  try { window.top.location = window.self.location.href; } catch (e) { /* navigation blocked: stay hidden */ }
+}
+
 // ── ANALYTICS (loaded only after consent) ─────────────────────
 const GA_ID = 'G-87LFL3P0KT';
 let gaLoaded = false;
@@ -319,7 +326,7 @@ const privacyContent = {
   <h3>3. Finalité</h3><ul><li>Analyser l'audience et améliorer le site</li><li>Répondre à vos demandes</li><li>Assurer la sécurité du site</li></ul>
   <h3>4. Base juridique — Loi 25</h3><p>Nous collectons vos données sur la base de votre consentement explicite, conformément à la <em>Loi 25</em> du Québec. Vous pouvez le retirer à tout moment.</p>
   <h3>5. Cookies</h3><p>Les cookies Google Analytics ne sont déposés qu'après votre consentement. Vous pouvez le retirer à tout moment avec le lien « Gérer les cookies » en bas de page, ou dans les paramètres de votre navigateur.</p>
-  <h3>6. Partage</h3><p>Nous ne vendons jamais vos données. Elles sont transmises à <strong>Google LLC</strong> uniquement pour Analytics et Google Forms, et peuvent donc être hébergées à l'extérieur du Québec. Voir : <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p>
+  <h3>6. Partage</h3><p>Nous ne vendons jamais vos données. Elles sont transmises à <strong>Google LLC</strong> uniquement pour Analytics et Google Forms, et peuvent donc être hébergées à l'extérieur du Québec. Voir : <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a></p>
   <h3>7. Conservation</h3><p>Google Analytics : 14 mois. Formulaire : durée nécessaire au traitement de votre demande.</p>
   <h3>8. Vos droits</h3><p>Accès, correction, suppression, retrait du consentement, plainte à la Commission d'accès à l'information du Québec (CAI). Contact : <a href="mailto:info@seculor.ca">info@seculor.ca</a></p>
   <h3>9. Sécurité</h3><p>Mesures appropriées de protection contre tout accès non autorisé.</p>
@@ -329,7 +336,7 @@ const privacyContent = {
   <h3>3. Purpose</h3><ul><li>Analyze audience and improve the site</li><li>Respond to your inquiries</li><li>Ensure site security</li></ul>
   <h3>4. Legal Basis — Law 25</h3><p>We collect your data based on explicit consent, in accordance with Québec's <em>Law 25</em>. You may withdraw at any time.</p>
   <h3>5. Cookies</h3><p>Google Analytics cookies are set only after you consent. You can withdraw consent at any time with the "Manage cookies" link at the bottom of the page, or in your browser settings.</p>
-  <h3>6. Sharing</h3><p>We never sell your data. Shared only with <strong>Google LLC</strong> for Analytics and Google Forms, and may therefore be stored outside Québec. See: <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p>
+  <h3>6. Sharing</h3><p>We never sell your data. Shared only with <strong>Google LLC</strong> for Analytics and Google Forms, and may therefore be stored outside Québec. See: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a></p>
   <h3>7. Retention</h3><p>Google Analytics: 14 months. Contact form: as long as needed to process your request.</p>
   <h3>8. Your Rights</h3><p>Access, correction, deletion, consent withdrawal, complaint to the Commission d'accès à l'information du Québec (CAI). Contact: <a href="mailto:info@seculor.ca">info@seculor.ca</a></p>
   <h3>9. Security</h3><p>Appropriate measures to protect against unauthorized access.</p>
