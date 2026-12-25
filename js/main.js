@@ -50,7 +50,7 @@ const translations = {
     "why.p2":"Responsable désigné, politiques, registre des incidents de confidentialité, évaluations des facteurs relatifs à la vie privée : les obligations sont en vigueur et la Commission d'accès à l'information peut sanctionner.",
     "why.k3":"Défense et aérospatiale",
     "why.h3":"La certification fédérale arrive dans les contrats",
-    "why.p3":"Depuis avril 2026, le niveau 1 du Programme canadien de certification en cybersécurité s'applique aux fournisseurs de la défense. Les sous-traitants doivent démontrer leurs contrôles.",
+    "why.p3":"Depuis l'été 2026, certains contrats de défense peuvent exiger la certification de niveau 1 du Programme canadien de certification en cybersécurité au moment de l'attribution. Mieux vaut s'y préparer avant de soumissionner.",
     "offers.tag":"Offres",
     "offers.title":"Des mandats <em>clairs</em>, adaptés à votre organisation",
     "o1.step":"Pour commencer",
@@ -62,6 +62,10 @@ const translations = {
     "o1.i3":"Rapport priorisé et feuille de route sur 12 mois",
     "offers.cta":"Demander ce mandat",
     "offers.popular":"Recommandé",
+    "pick.label":"Quelle est votre priorité ?",
+    "pick.1":"Savoir où nous en sommes",
+    "pick.2":"Nous préparer à un incident",
+    "pick.3":"Être accompagnés dans la durée",
     "o2.step":"Être prêt",
     "o2.time":"4 à 6 semaines",
     "o2.name":"Plan de réponse + exercice tabletop",
@@ -78,13 +82,13 @@ const translations = {
     "o3.i3":"Conformité Loi 25 et réponses aux assureurs",
     "faq.tag":"Questions fréquentes",
     "faq.title":"Avant de nous <em>appeler</em>",
-    "faq.q1":"Comment est établi le coût d'un mandat ?",
+    "faq.q1":"Comment est établi le coût d'un mandat ?",
     "faq.a1":"Après un premier échange, vous recevez une proposition écrite adaptée à votre taille et à vos besoins, avec un montant convenu d'avance. Pas de facturation surprise.",
-    "faq.q3":"Travaillez-vous à distance ?",
+    "faq.q3":"Travaillez-vous à distance ?",
     "faq.a3":"Oui, partout au Québec.",
-    "faq.q4":"Nos informations restent-elles confidentielles ?",
+    "faq.q4":"Nos informations restent-elles confidentielles ?",
     "faq.a4":"Oui. La confidentialité est au cœur de notre métier : vos documents ne servent qu'au mandat et ne sont conservés que le temps nécessaire.",
-    "faq.q5":"Offrez-vous vos services en anglais ?",
+    "faq.q5":"Offrez-vous vos services en anglais ?",
     "faq.a5":"Oui. Tous nos mandats et livrables sont offerts en français ou en anglais.",
     "cta.title":"Parlons de votre situation",
     "cta.sub":"Un premier échange pour comprendre vos enjeux et définir vos priorités.",
@@ -94,7 +98,7 @@ const translations = {
     "hero.h1":"Préparez-vous avant qu'un incident ne <em>survienne</em>",
     "hero.sub":"Seculor accompagne les organisations du Québec dans la structuration de leur posture de cybersécurité — réponse aux incidents, gestion des vulnérabilités et gouvernance.",
     "hero.cta1":"Prendre rendez-vous","hero.cta2":"Nos services",
-    "stats.n1":"Loi 25","stats.stat1":"Conformité québécoise intégrée","stats.n2":"FR · EN","stats.stat2":"Services bilingues","stats.n3":"48 h","stats.stat3":"Délai de réponse ouvrable",
+    "stats.n1":"Loi 25","stats.stat1":"Conformité québécoise intégrée","stats.n2":"FR · EN","stats.stat2":"Services bilingues","stats.n3":"48 h","stats.stat3":"Réponse en heures ouvrables",
     "services.tag":"Services","services.title":"Trois piliers pour une cybersécurité <em>robuste</em>",
     "s1.name":"Plan de réponse aux incidents",
     "s1.desc":"Élaboration d'un plan structuré pour détecter, contenir et récupérer efficacement lors d'un incident de sécurité.",
@@ -138,11 +142,15 @@ const translations = {
     "why.p2":"A designated privacy officer, policies, a confidentiality incident register, privacy impact assessments: the obligations are in force and the Commission d'accès à l'information can impose penalties.",
     "why.k3":"Defence and aerospace",
     "why.h3":"Federal certification is reaching contracts",
-    "why.p3":"Since April 2026, Level 1 of the Canadian Program for Cyber Security Certification applies to defence suppliers. Subcontractors must demonstrate their controls.",
+    "why.p3":"Since summer 2026, certain defence contracts may require Level 1 of the Canadian Program for Cyber Security Certification at contract award. It pays to prepare before you bid.",
     "offers.tag":"Offers",
     "offers.title":"<em>Clear</em> engagements tailored to your organization",
     "offers.cta":"Request this engagement",
     "offers.popular":"Recommended",
+    "pick.label":"What is your priority?",
+    "pick.1":"Know where we stand",
+    "pick.2":"Prepare for an incident",
+    "pick.3":"Get ongoing support",
     "o1.step":"Start here",
     "o1.time":"2 weeks",
     "o1.name":"Rapid Cyber Assessment",
@@ -153,7 +161,7 @@ const translations = {
     "o2.step":"Be ready",
     "o2.time":"4 to 6 weeks",
     "o2.name":"Response Plan + Tabletop Exercise",
-    "o2.desc":"A plan your team knows and has already practised before day one.",
+    "o2.desc":"A plan your team knows and has already practised before an incident hits.",
     "o2.i1":"Response plan and playbooks (ransomware, fraud, data breach)",
     "o2.i2":"Roles, decision chain and emergency contacts",
     "o2.i3":"Half-day simulation exercise with leadership",
@@ -182,7 +190,7 @@ const translations = {
     "hero.h1":"Be ready before an incident <em>strikes</em>",
     "hero.sub":"Seculor helps organizations in Québec build a solid cybersecurity posture — incident response, vulnerability management, and governance.",
     "hero.cta1":"Book a Meeting","hero.cta2":"Our Services",
-    "stats.n1":"Law 25","stats.stat1":"Québec compliance built in","stats.n2":"FR · EN","stats.stat2":"Bilingual services","stats.n3":"48 h","stats.stat3":"Business-day response time",
+    "stats.n1":"Law 25","stats.stat1":"Québec compliance built in","stats.n2":"FR · EN","stats.stat2":"Bilingual services","stats.n3":"48 h","stats.stat3":"Reply time in business hours",
     "services.tag":"Services","services.title":"Three pillars for <em>robust</em> cybersecurity",
     "s1.name":"Incident Response Plan",
     "s1.desc":"Development of a structured plan to effectively detect, contain, and recover from a security incident.",
@@ -268,9 +276,35 @@ function initialLang() {
 }
 
 // ── NAV ───────────────────────────────────────────────────────
-window.addEventListener('scroll', () => {
-  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 60);
-}, { passive: true });
+const mainNav = document.getElementById('main-nav');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let scrollQueued = false;
+function onScroll() {
+  scrollQueued = false;
+  mainNav.classList.toggle('scrolled', window.scrollY > 60);
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  mainNav.style.setProperty('--progress', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
+  // The menu link of the section being read is highlighted
+  const line = window.innerHeight * 0.4;
+  let current = '';
+  document.querySelectorAll('main section[id]').forEach(sec => {
+    if (sec.getBoundingClientRect().top <= line) current = sec.id;
+  });
+  if (max > 0 && window.scrollY >= max - 4) current = 'contact';
+  document.querySelectorAll('#nav-links a').forEach(a => {
+    if (a.getAttribute('href') === '#' + current) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
+  });
+  // Each step lights up as it is reached
+  document.querySelectorAll('.step').forEach(step => {
+    step.classList.toggle('reached', step.getBoundingClientRect().top < window.innerHeight * 0.65);
+  });
+}
+function queueScroll() {
+  if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScroll); }
+}
+window.addEventListener('scroll', queueScroll, { passive: true });
+window.addEventListener('resize', queueScroll);
 
 function toggleMenu(force) {
   const links = document.getElementById('nav-links');
@@ -288,6 +322,44 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
 } else {
   document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => el.classList.add('revealed'));
+}
+
+// Once a card has appeared, its entrance delay must not slow down its hover effects
+document.addEventListener('transitionend', e => {
+  if (e.propertyName === 'opacity' && e.target.classList.contains('revealed')) e.target.classList.add('settled');
+});
+
+// ── POINTER EFFECTS (mouse only) ──────────────────────────────
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const hero = document.querySelector('.hero');
+  const visual = document.querySelector('.hero-visual');
+  hero.addEventListener('pointermove', e => {
+    if (reducedMotion.matches) return;
+    const r = hero.getBoundingClientRect();
+    visual.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+    visual.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+  });
+  document.querySelectorAll('.why-card, .service-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+}
+
+// ── OFFER PICKER ──────────────────────────────────────────────
+function pickOffer(btn) {
+  const chosen = btn.getAttribute('aria-pressed') === 'true' ? null : btn.getAttribute('data-offer');
+  document.querySelectorAll('.pick').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-offer') === chosen)));
+  document.querySelector('.offers-grid').classList.toggle('picking', chosen !== null);
+  document.querySelectorAll('.offer-card').forEach(card => {
+    card.classList.toggle('featured', card.id === (chosen || 'offre-2')); // offer 2 is featured by default
+  });
+  // On narrow screens the cards are stacked, so bring the chosen one into view
+  if (chosen && window.innerWidth <= 720) {
+    document.getElementById(chosen).scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
+  }
 }
 
 // ── MODALS ────────────────────────────────────────────────────
@@ -393,6 +465,7 @@ const actions = {
   'decline-cookies': declineCookies,
   'manage-cookies': showBanner,
   'toggle-menu': () => toggleMenu(),
+  'pick-offer': pickOffer,
   'set-lang': el => setLang(el.getAttribute('data-lang')),
 };
 document.addEventListener('click', e => {
@@ -413,5 +486,6 @@ document.addEventListener('keydown', e => {
 document.documentElement.classList.remove('no-js');
 if (getConsent() === 'accepted') loadGA();
 applyLang(initialLang());
+onScroll();
 if (!getConsent()) setTimeout(showBanner, 900);
 document.querySelectorAll('.hero .reveal').forEach(el => setTimeout(() => el.classList.add('revealed'), 100));
