@@ -120,6 +120,8 @@ The site is a single static HTML file and can be deployed to any static host:
 - **GitHub Pages** — push to `main` branch and enable Pages in repository settings
 - **Netlify / Vercel** — connect this repository and deploy automatically
 
+After changing `css/style.css` or `js/main.js`, change the matching `?v=` value in `index.html`. Otherwise returning visitors can get the new page with old cached files, and new text stays in French when they switch to English.
+
 ---
 
 ## Contact

@@ -38,6 +38,8 @@ function clearGACookies() {
 // ── TRANSLATIONS ─────────────────────────────────────────────
 const translations = {
   fr: {
+    "meta.desc":"Seculor, cabinet de conseil en cybersécurité au Québec : plan de réponse aux incidents, gestion des vulnérabilités, gouvernance et conformité Loi 25. Services en français et en anglais.",
+    "nav.label":"Navigation principale","hero.law":"Loi<br>25",
     "nav.offers":"Offres",
     "nav.about":"À propos",
     "about.tag":"Qui sommes-nous",
@@ -140,6 +142,8 @@ const translations = {
     "cookie.link":"Politique de confidentialité","cookie.accept":"Accepter","cookie.decline":"Refuser"
   },
   en: {
+    "meta.desc":"Seculor, a cybersecurity consulting firm in Québec: incident response plans, vulnerability management, governance and Law 25 compliance. Services in English and French.",
+    "nav.label":"Main navigation","hero.law":"Law<br>25",
     "nav.offers":"Offers",
     "nav.about":"About",
     "about.tag":"About us",
@@ -263,6 +267,7 @@ function applyLang(lang) {
     const k = el.getAttribute('data-i18n-aria');
     if (t[k] !== undefined) el.setAttribute('aria-label', t[k]);
   });
+  document.querySelector('meta[name="description"]').setAttribute('content', t['meta.desc']);
   document.title = lang === 'fr' ? 'Seculor — Conseil en cybersécurité au Québec' : 'Seculor — Cybersecurity Consulting in Québec';
   ['fr', 'en'].forEach(l => {
     const b = document.getElementById('btn-' + l);
