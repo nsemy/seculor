@@ -15,7 +15,7 @@ Seculor helps organizations build a solid cybersecurity posture through three co
 ## Features
 
 - **Bilingual (FR / EN)** — full language toggle in the navbar, switching all page content instantly
-- **Single-file HTML** — no build tools, no dependencies, no frameworks
+- **Static site** — no build tools, no dependencies, no frameworks
 - **Embedded Google Form** — contact form with language-aware iframes (FR + EN)
 - **Fully responsive** — mobile-friendly layout
 - **Pure CSS animations** — blinking badge, hover effects, smooth scroll
@@ -32,7 +32,7 @@ Seculor helps organizations build a solid cybersecurity posture through three co
 | Interactivity | Vanilla JavaScript (no libraries) |
 | Fonts | Google Fonts |
 | Contact Form | Google Forms (embedded iframe) |
-| Hosting | *(your hosting provider here)* |
+| Hosting | GitHub Pages (www.seculor.ca) |
 
 ---
 
@@ -40,15 +40,29 @@ Seculor helps organizations build a solid cybersecurity posture through three co
 
 ```
 /
-├── index.html        # Main website (bilingual)
-└── README.md         # This file
+├── index.html                # Page markup (bilingual), SEO meta, CSP meta tag
+├── css/style.css             # Styles
+├── js/main.js                # Translations, language toggle, modals, cookie consent, analytics
+├── img/                      # Favicon, touch icon, social sharing image (og-image.jpg)
+├── .well-known/security.txt  # Security contact (RFC 9116)
+├── robots.txt, sitemap.xml   # Search engines
+├── _headers                  # HTTP security headers (Cloudflare Pages / Netlify; ignored by GitHub Pages)
+├── .nojekyll                 # Lets GitHub Pages serve .well-known/
+└── CNAME                     # Custom domain for GitHub Pages
 ```
+
+## Security
+
+- No inline scripts or event handlers: the Content-Security-Policy forbids them.
+- Google Analytics loads only after consent; visitors can withdraw consent from the footer ("Gérer les cookies").
+- Google Forms iframes load only when the contact form is opened.
+- On GitHub Pages only the `<meta>` CSP applies. Moving to Cloudflare Pages or Netlify activates the full set of headers in `_headers` (HSTS, frame-ancestors, X-Content-Type-Options, etc.).
 
 ---
 
 ## Bilingual System
 
-Language switching is handled entirely in JavaScript without any external i18n library. All translatable strings are stored in a `translations` object at the bottom of `index.html`:
+Language switching is handled entirely in JavaScript without any external i18n library. All translatable strings are stored in a `translations` object in `js/main.js`:
 
 ```javascript
 const translations = {
@@ -115,4 +129,4 @@ The site is a single static HTML file and can be deployed to any static host:
 
 ---
 
-© 2025 Seculor. All rights reserved.
+© 2026 Seculor. All rights reserved.
