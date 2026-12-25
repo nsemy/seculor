@@ -227,8 +227,14 @@
 <section class="section offers" id="offres">
   <div class="section-tag reveal" data-i18n="offers.tag">Offres</div>
   <h2 class="section-title reveal delay-1" data-i18n-html="offers.title">Des mandats <em>clairs</em>, adaptés à votre organisation</h2>
+  <div class="offer-picker reveal delay-1" role="group" aria-labelledby="picker-label">
+    <span class="picker-label" id="picker-label" data-i18n="pick.label">Quelle est votre priorité ?</span>
+    <button type="button" class="pick" data-action="pick-offer" data-offer="offre-1" aria-pressed="false" data-i18n="pick.1">Savoir où nous en sommes</button>
+    <button type="button" class="pick" data-action="pick-offer" data-offer="offre-2" aria-pressed="false" data-i18n="pick.2">Nous préparer à un incident</button>
+    <button type="button" class="pick" data-action="pick-offer" data-offer="offre-3" aria-pressed="false" data-i18n="pick.3">Être accompagnés dans la durée</button>
+  </div>
   <div class="offers-grid">
-    <article class="offer-card reveal delay-1">
+    <article class="offer-card reveal delay-1" id="offre-1">
       <div class="offer-top"><span class="offer-step" data-i18n="o1.step">Pour commencer</span><span class="offer-time" data-i18n="o1.time">2 semaines</span></div>
       <h3 data-i18n="o1.name">Diagnostic cyber express</h3>
       <p data-i18n="o1.desc">Une photo claire de votre posture et des 10 risques à traiter en premier.</p>
@@ -239,7 +245,7 @@
       </ul>
       <button type="button" class="offer-btn" data-action="open-form"><span data-i18n="offers.cta">Demander ce mandat</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </article>
-    <article class="offer-card featured reveal delay-2">
+    <article class="offer-card featured reveal delay-2" id="offre-2">
       <div class="offer-badge" data-i18n="offers.popular">Recommandé</div>
       <div class="offer-top"><span class="offer-step" data-i18n="o2.step">Être prêt</span><span class="offer-time" data-i18n="o2.time">4 à 6 semaines</span></div>
       <h3 data-i18n="o2.name">Plan de réponse + exercice tabletop</h3>
@@ -251,7 +257,7 @@
       </ul>
       <button type="button" class="offer-btn" data-action="open-form"><span data-i18n="offers.cta">Demander ce mandat</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </article>
-    <article class="offer-card reveal delay-3">
+    <article class="offer-card reveal delay-3" id="offre-3">
       <div class="offer-top"><span class="offer-step" data-i18n="o3.step">Dans la durée</span><span class="offer-time" data-i18n="o3.time">Mensuel</span></div>
       <h3 data-i18n="o3.name">Responsable sécurité à temps partiel</h3>
       <p data-i18n="o3.desc">L'expertise d'un responsable de la sécurité de l'information (RSSI), sans embauche à temps plein.</p>

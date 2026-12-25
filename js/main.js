@@ -62,6 +62,10 @@ const translations = {
     "o1.i3":"Rapport priorisé et feuille de route sur 12 mois",
     "offers.cta":"Demander ce mandat",
     "offers.popular":"Recommandé",
+    "pick.label":"Quelle est votre priorité ?",
+    "pick.1":"Savoir où nous en sommes",
+    "pick.2":"Nous préparer à un incident",
+    "pick.3":"Être accompagnés dans la durée",
     "o2.step":"Être prêt",
     "o2.time":"4 à 6 semaines",
     "o2.name":"Plan de réponse + exercice tabletop",
@@ -143,6 +147,10 @@ const translations = {
     "offers.title":"<em>Clear</em> engagements tailored to your organization",
     "offers.cta":"Request this engagement",
     "offers.popular":"Recommended",
+    "pick.label":"What is your priority?",
+    "pick.1":"Know where we stand",
+    "pick.2":"Prepare for an incident",
+    "pick.3":"Get ongoing support",
     "o1.step":"Start here",
     "o1.time":"2 weeks",
     "o1.name":"Rapid Cyber Assessment",
@@ -268,9 +276,35 @@ function initialLang() {
 }
 
 // ── NAV ───────────────────────────────────────────────────────
-window.addEventListener('scroll', () => {
-  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 60);
-}, { passive: true });
+const mainNav = document.getElementById('main-nav');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let scrollQueued = false;
+function onScroll() {
+  scrollQueued = false;
+  mainNav.classList.toggle('scrolled', window.scrollY > 60);
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  mainNav.style.setProperty('--progress', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
+  // The menu link of the section being read is highlighted
+  const line = window.innerHeight * 0.4;
+  let current = '';
+  document.querySelectorAll('main section[id]').forEach(sec => {
+    if (sec.getBoundingClientRect().top <= line) current = sec.id;
+  });
+  if (max > 0 && window.scrollY >= max - 4) current = 'contact';
+  document.querySelectorAll('#nav-links a').forEach(a => {
+    if (a.getAttribute('href') === '#' + current) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
+  });
+  // Each step lights up as it is reached
+  document.querySelectorAll('.step').forEach(step => {
+    step.classList.toggle('reached', step.getBoundingClientRect().top < window.innerHeight * 0.65);
+  });
+}
+function queueScroll() {
+  if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScroll); }
+}
+window.addEventListener('scroll', queueScroll, { passive: true });
+window.addEventListener('resize', queueScroll);
 
 function toggleMenu(force) {
   const links = document.getElementById('nav-links');
@@ -288,6 +322,44 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
 } else {
   document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => el.classList.add('revealed'));
+}
+
+// Once a card has appeared, its entrance delay must not slow down its hover effects
+document.addEventListener('transitionend', e => {
+  if (e.propertyName === 'opacity' && e.target.classList.contains('revealed')) e.target.classList.add('settled');
+});
+
+// ── POINTER EFFECTS (mouse only) ──────────────────────────────
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const hero = document.querySelector('.hero');
+  const visual = document.querySelector('.hero-visual');
+  hero.addEventListener('pointermove', e => {
+    if (reducedMotion.matches) return;
+    const r = hero.getBoundingClientRect();
+    visual.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+    visual.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+  });
+  document.querySelectorAll('.why-card, .service-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+}
+
+// ── OFFER PICKER ──────────────────────────────────────────────
+function pickOffer(btn) {
+  const chosen = btn.getAttribute('aria-pressed') === 'true' ? null : btn.getAttribute('data-offer');
+  document.querySelectorAll('.pick').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-offer') === chosen)));
+  document.querySelector('.offers-grid').classList.toggle('picking', chosen !== null);
+  document.querySelectorAll('.offer-card').forEach(card => {
+    card.classList.toggle('featured', card.id === (chosen || 'offre-2')); // offer 2 is featured by default
+  });
+  // On narrow screens the cards are stacked, so bring the chosen one into view
+  if (chosen && window.innerWidth <= 720) {
+    document.getElementById(chosen).scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
+  }
 }
 
 // ── MODALS ────────────────────────────────────────────────────
@@ -393,6 +465,7 @@ const actions = {
   'decline-cookies': declineCookies,
   'manage-cookies': showBanner,
   'toggle-menu': () => toggleMenu(),
+  'pick-offer': pickOffer,
   'set-lang': el => setLang(el.getAttribute('data-lang')),
 };
 document.addEventListener('click', e => {
@@ -413,5 +486,6 @@ document.addEventListener('keydown', e => {
 document.documentElement.classList.remove('no-js');
 if (getConsent() === 'accepted') loadGA();
 applyLang(initialLang());
+onScroll();
 if (!getConsent()) setTimeout(showBanner, 900);
 document.querySelectorAll('.hero .reveal').forEach(el => setTimeout(() => el.classList.add('revealed'), 100));
